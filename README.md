@@ -7,9 +7,8 @@ Aplicação web3 para criação e realização de votações na blockchain Ether
 - Bárbara Rocha de Albuquerque
 - Gustavo Pereira Cordeiro
 
-  **Disciplina:** Blockchain e Web 3.0
-
-  **Professor:** Leandro Melo de Sales
+**Disciplina:** Blockchain e Web 3.0  
+**Professor:** Leandro Melo de Sales
 
 ## Tecnologias
 
