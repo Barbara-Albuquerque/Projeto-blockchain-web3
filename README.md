@@ -31,8 +31,6 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 
 ## Tarefas
 
-> Prazo total: 7 dias. Preencher a coluna **Responsável** e atualizar o **Status** (`A fazer`, `Fazendo` ou `Feito`) conforme o andamento.
-
 ### Contrato (Solidity)
 
 | # | Tarefa | Status |
