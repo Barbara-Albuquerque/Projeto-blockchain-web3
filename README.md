@@ -34,13 +34,13 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 
 | # | Tarefa | Status |
 |---|--------|--------|
-| 1 | Instalar Node.js, Git, Hardhat e MetaMask | A fazer |
-| 2 | Criar conta no Alchemy/Infura e obter ETH de teste (faucet Sepolia) | A fazer |
-| 3 | Criar estrutura de pastas (`contracts-app` e `frontend`) e `.gitignore` | A fazer |
-| 4 | Escrever o contrato `Voting.sol` (struct `Poll`, mappings, `createPoll`, `vote`, `getResults`) | A fazer |
-| 5 | Adicionar validações (enquete existente, prazo, opção válida, voto único) e eventos `PollCreated` e `Voted` | A fazer |
-| 6 | Escrever testes automatizados (voto duplo, enquete encerrada, opção inválida, contagem correta) | A fazer |
-| 7 | Escrever o script de deploy | A fazer |
+| 1 | Instalar Node.js, Git, Hardhat e MetaMask | Feito |
+| 2 | Criar conta no Alchemy/Infura e obter ETH de teste (faucet Sepolia) | Feito |
+| 3 | Criar estrutura de pastas (`contracts-app` e `frontend`) e `.gitignore` | Feito |
+| 4 | Escrever o contrato `Voting.sol` (struct `Poll`, mappings, `createPoll`, `vote`, `getResults`) | Feito |
+| 5 | Adicionar validações (enquete existente, prazo, opção válida, voto único) e eventos `PollCreated` e `Voted` | Feito |
+| 6 | Escrever testes automatizados (voto duplo, enquete encerrada, opção inválida, contagem correta) | Feito |
+| 7 | Escrever o script de deploy | Feito |
 | 8 | Publicar o contrato na Sepolia e verificar no Etherscan | A fazer |
 | 9 | Guardar endereço e ABI do contrato para o frontend | A fazer |
 
@@ -82,7 +82,7 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 cd contracts-app
 npm install
 npx hardhat test
-npx hardhat run scripts/deploy.ts --network sepolia
+npx hardhat ignition deploy ignition/modules/Voting.ts --network sepolia
 ```
 
 ### Frontend
