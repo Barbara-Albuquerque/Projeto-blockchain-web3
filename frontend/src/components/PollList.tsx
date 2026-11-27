@@ -1,90 +1,92 @@
 "use client";
 
-import { useReadContract, useReadContracts } from "wagmi";
-import { VOTING_ABI, VOTING_ADDRESS, VOTING_CHAIN_ID } from "@/contracts/voting";
-
-// Dados básicos para falar com o contrato (sempre na Sepolia,
-// mesmo que a carteira esteja em outra rede ou desconectada).
-const votingContract = {
-  address: VOTING_ADDRESS,
-  abi: VOTING_ABI,
-  chainId: VOTING_CHAIN_ID,
-} as const;
-
-function formatDeadline(deadline: bigint) {
-  return new Date(Number(deadline) * 1000).toLocaleString("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
-}
+import Link from "next/link";
+import CreatorLine from "@/components/CreatorLine";
+import { Chip, Notice, SectionTitle } from "@/components/ui";
+import { formatDeadline } from "@/contracts/config";
+import { usePollCreation } from "@/lib/usePollCreation";
+import { usePolls } from "@/lib/usePolls";
 
 export default function PollList() {
-  // 1) Pergunta ao contrato quantas enquetes existem.
-  const { data: pollCount, isLoading: loadingCount, error: countError } = useReadContract({
-    ...votingContract,
-    functionName: "pollCount",
-  });
+  const { ids, polls, total, isLoading, error: countError } = usePolls();
+  // Quem criou e quando (vem dos eventos PollCreated; a lista aparece mesmo antes disso carregar).
+  const { data: creations } = usePollCreation(total);
 
-  // 2) Monta uma leitura de getPoll(id) para cada enquete, da mais nova para a mais antiga.
-  const total = Number(pollCount ?? 0);
-  const ids = Array.from({ length: total }, (_, i) => BigInt(total - 1 - i));
-
-  const { data: polls, isLoading: loadingPolls } = useReadContracts({
-    contracts: ids.map((id) => ({ ...votingContract, functionName: "getPoll", args: [id] }) as const),
-    query: { enabled: total > 0 },
-  });
+  const title = <SectionTitle aside={total > 0 ? `${total} na corrente` : undefined}>Enquetes</SectionTitle>;
 
   if (countError) {
-    return <p className="text-red-600">Não foi possível ler o contrato. Tente recarregar a página.</p>;
+    return (
+      <>
+        {title}
+        <Notice tone="error" title="Não conseguimos ler a corrente agora." role="alert">
+          Verifique sua conexão e recarregue a página.
+        </Notice>
+      </>
+    );
   }
 
-  if (loadingCount || (total > 0 && loadingPolls)) {
-    return <p className="text-zinc-500">Carregando enquetes...</p>;
+  if (isLoading) {
+    return (
+      <>
+        {title}
+        <p className="font-mono text-sm text-apagada" role="status">
+          Lendo a corrente…
+        </p>
+      </>
+    );
   }
 
   if (total === 0) {
-    return <p className="text-zinc-500">Nenhuma enquete criada ainda.</p>;
+    return (
+      <>
+        {title}
+        <p className="text-lg text-tinta-suave">Nenhuma enquete criada ainda.</p>
+      </>
+    );
   }
 
   return (
-    <ul className="space-y-3">
-      {polls?.map((poll, index) => {
-        const id = ids[index];
+    <>
+      {title}
+      <ul className="space-y-4">
+        {polls?.map((poll, index) => {
+          const id = ids[index];
 
-        if (poll.status !== "success") {
+          if (poll.status !== "success") {
+            return (
+              <li key={id.toString()}>
+                <Notice tone="error" title={`Não foi possível carregar a enquete #${id}.`} />
+              </li>
+            );
+          }
+
+          const [pollTitle, options, deadline, creator, totalVotes, open] = poll.result;
+
           return (
-            <li key={id.toString()} className="rounded-lg border border-zinc-200 p-4 text-red-600 dark:border-zinc-800">
-              Erro ao carregar a enquete #{id.toString()}.
+            <li key={id.toString()}>
+              <Link
+                href={`/enquete/${id}`}
+                className="group block rounded-[3px] border-[1.5px] border-tinta bg-recibo px-5 py-4 no-underline transition-shadow hover:text-tinta hover:shadow-[0_14px_20px_rgba(27,26,23,0.14)] sm:px-6 sm:py-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                  <div className="min-w-0 space-y-1">
+                    <p className="font-mono text-xs tracking-[0.12em] text-apagada uppercase">Enquete #{id.toString()}</p>
+                    <h3 className="text-2xl leading-tight font-medium group-hover:text-carimbo">{pollTitle}</h3>
+                  </div>
+                  <Chip tone={open ? "aberta" : "encerrada"}>{open ? "Aberta" : "Encerrada"}</Chip>
+                </div>
+                <p className="mt-3 font-mono text-[13px] text-tinta-suave">
+                  {options.length} opções · {totalVotes.toString()} voto(s) · {open ? "encerra" : "encerrou"} em{" "}
+                  {formatDeadline(deadline)}
+                </p>
+                <div className="mt-3 border-t border-dashed border-tinta/30 pt-3">
+                  <CreatorLine creator={creator} creation={creations?.get(id.toString())} />
+                </div>
+              </Link>
             </li>
           );
-        }
-
-        const [title, options, deadline, , totalVotes, open] = poll.result;
-
-        return (
-          <li key={id.toString()} className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs text-zinc-500">Enquete #{id.toString()}</p>
-                <h3 className="font-semibold">{title}</h3>
-              </div>
-              <span
-                className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                  open
-                    ? "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300"
-                    : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-                }`}
-              >
-                {open ? "Aberta" : "Encerrada"}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-zinc-500">
-              {options.length} opções · {totalVotes.toString()} voto(s) ·{" "}
-              {open ? "encerra" : "encerrou"} em {formatDeadline(deadline)}
-            </p>
-          </li>
-        );
-      })}
-    </ul>
+        })}
+      </ul>
+    </>
   );
 }

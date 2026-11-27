@@ -5,6 +5,9 @@ export const VOTING_CHAIN_ID = 11155111;
 
 export const VOTING_ADDRESS = "0xAe84c27d745a18ed1cb63cb5Fcf0E18fa34c6288" as const;
 
+// Bloco em que o contrato foi publicado (ponto de partida para buscar eventos).
+export const VOTING_DEPLOY_BLOCK = BigInt(12225208);
+
 export const VOTING_ABI = [
   {
     "inputs": [
