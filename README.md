@@ -48,8 +48,8 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 
 | # | Tarefa | Status |
 |---|--------|--------|
-| 10 | Criar o projeto React/Next.js e instalar wagmi, viem e RainbowKit | A fazer |
-| 11 | Implementar a conexão com a carteira (MetaMask) | A fazer |
+| 10 | Criar o projeto React/Next.js e instalar wagmi, viem e RainbowKit | Feito |
+| 11 | Implementar a conexão com a carteira (MetaMask) | Feito |
 | 12 | Tela de listagem de enquetes (leitura do contrato) | A fazer |
 | 13 | Tela de votação com envio da transação e feedback (aguardando, confirmado, erro) | A fazer |
 | 14 | Tela de criação de enquete (título, opções, duração) | A fazer |
@@ -83,7 +83,7 @@ cd contracts-app
 npm install
 npx hardhat test
 npx hardhat ignition deploy ignition/modules/Voting.ts --network sepolia --verify
-npm run export-abi   # gera exports/voting.ts (endereço + ABI) para o frontend
+npm run export-abi   # gera frontend/src/contracts/voting.ts (endereço + ABI)
 ```
 
 ### Frontend
@@ -109,7 +109,7 @@ ETHERSCAN_API_KEY=
 - Rede: Sepolia (chainId 11155111)
 - Endereço: `0xAe84c27d745a18ed1cb63cb5Fcf0E18fa34c6288`
 - Etherscan: https://sepolia.etherscan.io/address/0xAe84c27d745a18ed1cb63cb5Fcf0E18fa34c6288#code
-- Endereço e ABI para o frontend: `contracts-app/exports/voting.ts`
+- Endereço e ABI para o frontend: `frontend/src/contracts/voting.ts`
 
 ## Limitações
 
