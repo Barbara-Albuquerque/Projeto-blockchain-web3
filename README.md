@@ -34,22 +34,22 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 
 | # | Tarefa | Status |
 |---|--------|--------|
-| 1 | Instalar Node.js, Git, Hardhat e MetaMask | A fazer |
-| 2 | Criar conta no Alchemy/Infura e obter ETH de teste (faucet Sepolia) | A fazer |
-| 3 | Criar estrutura de pastas (`contracts-app` e `frontend`) e `.gitignore` | A fazer |
-| 4 | Escrever o contrato `Voting.sol` (struct `Poll`, mappings, `createPoll`, `vote`, `getResults`) | A fazer |
-| 5 | Adicionar validações (enquete existente, prazo, opção válida, voto único) e eventos `PollCreated` e `Voted` | A fazer |
-| 6 | Escrever testes automatizados (voto duplo, enquete encerrada, opção inválida, contagem correta) | A fazer |
-| 7 | Escrever o script de deploy | A fazer |
-| 8 | Publicar o contrato na Sepolia e verificar no Etherscan | A fazer |
-| 9 | Guardar endereço e ABI do contrato para o frontend | A fazer |
+| 1 | Instalar Node.js, Git, Hardhat e MetaMask | Feito |
+| 2 | Criar conta no Alchemy/Infura e obter ETH de teste (faucet Sepolia) | Feito |
+| 3 | Criar estrutura de pastas (`contracts-app` e `frontend`) e `.gitignore` | Feito |
+| 4 | Escrever o contrato `Voting.sol` (struct `Poll`, mappings, `createPoll`, `vote`, `getResults`) | Feito |
+| 5 | Adicionar validações (enquete existente, prazo, opção válida, voto único) e eventos `PollCreated` e `Voted` | Feito |
+| 6 | Escrever testes automatizados (voto duplo, enquete encerrada, opção inválida, contagem correta) | Feito |
+| 7 | Escrever o script de deploy | Feito |
+| 8 | Publicar o contrato na Sepolia e verificar no Etherscan | Feito |
+| 9 | Guardar endereço e ABI do contrato para o frontend | Feito |
 
 ### Frontend
 
 | # | Tarefa | Status |
 |---|--------|--------|
-| 10 | Criar o projeto React/Next.js e instalar wagmi, viem e RainbowKit | A fazer |
-| 11 | Implementar a conexão com a carteira (MetaMask) | A fazer |
+| 10 | Criar o projeto React/Next.js e instalar wagmi, viem e RainbowKit | Feito |
+| 11 | Implementar a conexão com a carteira (MetaMask) | Feito |
 | 12 | Tela de listagem de enquetes (leitura do contrato) | A fazer |
 | 13 | Tela de votação com envio da transação e feedback (aguardando, confirmado, erro) | A fazer |
 | 14 | Tela de criação de enquete (título, opções, duração) | A fazer |
@@ -82,7 +82,8 @@ Frontend (React) → Carteira (MetaMask) → Contrato `Voting.sol` (Sepolia)
 cd contracts-app
 npm install
 npx hardhat test
-npx hardhat run scripts/deploy.ts --network sepolia
+npx hardhat ignition deploy ignition/modules/Voting.ts --network sepolia --verify
+npm run export-abi   # gera frontend/src/contracts/voting.ts (endereço + ABI)
 ```
 
 ### Frontend
@@ -95,17 +96,20 @@ npm run dev
 
 ### Variáveis de ambiente
 
-Crie um arquivo `.env` (nunca suba para o Git) com:
+Copie `contracts-app/.env.example` para `contracts-app/.env` (nunca suba para o Git) e preencha:
 
 ```
 SEPOLIA_RPC_URL=
 PRIVATE_KEY=
+ETHERSCAN_API_KEY=
 ```
 
 ## Contrato publicado
 
-- Endereço: `0x...` (preencher após o deploy)
-- Etherscan: link
+- Rede: Sepolia (chainId 11155111)
+- Endereço: `0xAe84c27d745a18ed1cb63cb5Fcf0E18fa34c6288`
+- Etherscan: https://sepolia.etherscan.io/address/0xAe84c27d745a18ed1cb63cb5Fcf0E18fa34c6288#code
+- Endereço e ABI para o frontend: `frontend/src/contracts/voting.ts`
 
 ## Limitações
 
