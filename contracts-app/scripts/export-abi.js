@@ -1,0 +1,25 @@
+// Gera exports/voting.ts com o endereço e a ABI do contrato publicado,
+// prontos para o frontend importar (wagmi/viem).
+// Uso: npm run export-abi   (rodar de novo sempre que fizer um novo deploy)
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+
+const CHAIN_ID = 11155111; // Sepolia
+const dir = `ignition/deployments/chain-${CHAIN_ID}`;
+
+const addresses = JSON.parse(readFileSync(`${dir}/deployed_addresses.json`, "utf8"));
+const artifact = JSON.parse(readFileSync(`${dir}/artifacts/VotingModule#Voting.json`, "utf8"));
+const address = addresses["VotingModule#Voting"];
+
+const content = `// Arquivo gerado por scripts/export-abi.js. Não edite à mão.
+// Rede: Sepolia (chainId ${CHAIN_ID})
+
+export const VOTING_CHAIN_ID = ${CHAIN_ID};
+
+export const VOTING_ADDRESS = "${address}" as const;
+
+export const VOTING_ABI = ${JSON.stringify(artifact.abi, null, 2)} as const;
+`;
+
+mkdirSync("exports", { recursive: true });
+writeFileSync("exports/voting.ts", content);
+console.log(`exports/voting.ts gerado (endereço ${address}, ${artifact.abi.length} itens na ABI)`);
