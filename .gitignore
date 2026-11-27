@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (NUNCA subir chaves privadas)
+.env
+.env.*
+!.env.example
+
+# Hardhat
+contracts-app/artifacts/
+contracts-app/cache/
+contracts-app/typechain-types/
+contracts-app/types/
+contracts-app/coverage/
+contracts-app/coverage.json
+contracts-app/ignition/deployments/chain-31337/
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+.vercel
+
+# Logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
