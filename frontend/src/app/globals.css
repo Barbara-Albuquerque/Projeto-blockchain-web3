@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Elo · sistema de design (Direção A, "Comprovante")
+ * Papel, tinta e carimbo: tudo deve parecer algo que se segura, assina e guarda.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Cores */
+  --color-papel: #efe8d8; /* fundo das telas */
+  --color-papel-2: #e5dcc6; /* áreas rebaixadas */
+  --color-recibo: #fbf8f0; /* cartões e comprovante */
+  --color-canhoto: #f3ebd7; /* rodapé de cédula */
+  --color-marcado: #f1e4c7; /* linha selecionada */
+  --color-desabilitado: #ddd4be;
+  --color-tinta: #1b1a17; /* texto e botões */
+  --color-tinta-suave: #3a372f; /* texto corrido */
+  --color-apagada: #5e584a; /* rótulos e ajuda */
+  --color-carimbo: #b03a22; /* marca e destaque */
+  --color-sucesso: #2f5d3a;
+  --color-atencao: #8a5a00;
+  --color-erro: #8e1b1b;
+
+  /* Tipografia */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #efe8d8;
+  background-image: radial-gradient(120% 90% at 18% 0%, #f5efe1, #e9e1cd);
+  background-attachment: fixed;
+  color: #1b1a17;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-serif);
+  position: relative;
+}
+
+/* Grão do papel: ruído fino sobre o fundo, atrás do conteúdo. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0.9 0 0 0 -0.35'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+}
+
+/* Em @layer base para que as classes do Tailwind (ex.: text-papel) tenham prioridade. */
+@layer base {
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--color-carimbo);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-carimbo);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-marcado);
+  }
 }
