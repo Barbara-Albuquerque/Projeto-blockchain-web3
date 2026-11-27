@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_39-6ebf7b4a5a20273ef3d657e7996544a2d155200c",
+  "solcVersion": "0.8.39",
+  "solcLongVersion": "0.8.39+commit.ce47f2c8",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.23.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Voting.sol": "project/contracts/Voting.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Voting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\n/// @title Urna Eletrônica Descentralizada\n/// @notice Cria enquetes com prazo, permite um voto por carteira e expõe o resultado publicamente.\ncontract Voting {\n    struct Poll {\n        string title;\n        string[] options;\n        uint256 deadline; // timestamp (em segundos) em que a votação encerra\n        address creator;\n        uint256 totalVotes;\n    }\n\n    uint256 public constant MIN_OPTIONS = 2;\n    uint256 public constant MAX_OPTIONS = 10;\n\n    /// @notice Quantidade de enquetes criadas. Os IDs vão de 0 a pollCount - 1.\n    uint256 public pollCount;\n\n    mapping(uint256 => Poll) private polls;\n    /// @dev pollId => índice da opção => quantidade de votos\n    mapping(uint256 => mapping(uint256 => uint256)) private voteCounts;\n    /// @dev pollId => eleitor => já votou?\n    mapping(uint256 => mapping(address => bool)) public hasVoted;\n\n    event PollCreated(uint256 indexed pollId, address indexed creator, string title, uint256 deadline);\n    event Voted(uint256 indexed pollId, address indexed voter, uint256 optionIndex);\n\n    error EmptyTitle();\n    error InvalidOptionsCount(uint256 given);\n    error EmptyOption(uint256 index);\n    error InvalidDuration();\n    error PollNotFound(uint256 pollId);\n    error PollClosed(uint256 pollId);\n    error InvalidOption(uint256 optionIndex);\n    error AlreadyVoted(uint256 pollId, address voter);\n\n    modifier pollExists(uint256 pollId) {\n        if (pollId >= pollCount) revert PollNotFound(pollId);\n        _;\n    }\n\n    /// @notice Cria uma nova enquete.\n    /// @param title Título da enquete.\n    /// @param options Lista de opções (entre MIN_OPTIONS e MAX_OPTIONS).\n    /// @param durationSeconds Duração da votação, em segundos, a partir de agora.\n    /// @return pollId ID da enquete criada.\n    function createPoll(string calldata title, string[] calldata options, uint256 durationSeconds)\n        external\n        returns (uint256 pollId)\n    {\n        if (bytes(title).length == 0) revert EmptyTitle();\n        if (options.length < MIN_OPTIONS || options.length > MAX_OPTIONS) {\n            revert InvalidOptionsCount(options.length);\n        }\n        if (durationSeconds == 0) revert InvalidDuration();\n\n        pollId = pollCount++;\n        Poll storage p = polls[pollId];\n        p.title = title;\n        p.deadline = block.timestamp + durationSeconds;\n        p.creator = msg.sender;\n\n        for (uint256 i = 0; i < options.length; i++) {\n            if (bytes(options[i]).length == 0) revert EmptyOption(i);\n            p.options.push(options[i]);\n        }\n\n        emit PollCreated(pollId, msg.sender, title, p.deadline);\n    }\n\n    /// @notice Registra o voto da carteira chamadora em uma opção.\n    function vote(uint256 pollId, uint256 optionIndex) external pollExists(pollId) {\n        Poll storage p = polls[pollId];\n        if (block.timestamp >= p.deadline) revert PollClosed(pollId);\n        if (optionIndex >= p.options.length) revert InvalidOption(optionIndex);\n        if (hasVoted[pollId][msg.sender]) revert AlreadyVoted(pollId, msg.sender);\n\n        hasVoted[pollId][msg.sender] = true;\n        voteCounts[pollId][optionIndex]++;\n        p.totalVotes++;\n\n        emit Voted(pollId, msg.sender, optionIndex);\n    }\n\n    /// @notice Retorna as opções e a contagem de votos de cada uma.\n    function getResults(uint256 pollId)\n        external\n        view\n        pollExists(pollId)\n        returns (string[] memory options, uint256[] memory counts)\n    {\n        Poll storage p = polls[pollId];\n        options = p.options;\n        counts = new uint256[](p.options.length);\n        for (uint256 i = 0; i < p.options.length; i++) {\n            counts[i] = voteCounts[pollId][i];\n        }\n    }\n\n    /// @notice Retorna os dados gerais de uma enquete.\n    function getPoll(uint256 pollId)\n        external\n        view\n        pollExists(pollId)\n        returns (\n            string memory title,\n            string[] memory options,\n            uint256 deadline,\n            address creator,\n            uint256 totalVotes,\n            bool open\n        )\n    {\n        Poll storage p = polls[pollId];\n        return (p.title, p.options, p.deadline, p.creator, p.totalVotes, block.timestamp < p.deadline);\n    }\n\n    /// @notice Indica se a enquete ainda aceita votos (encerramento automático por prazo).\n    function isOpen(uint256 pollId) external view pollExists(pollId) returns (bool) {\n        return block.timestamp < polls[pollId].deadline;\n    }\n}\n"
+      }
+    }
+  }
+}
