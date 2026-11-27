@@ -1,4 +1,4 @@
-// Gera exports/voting.ts com o endereço e a ABI do contrato publicado,
+// Gera frontend/src/contracts/voting.ts com o endereço e a ABI do contrato publicado,
 // prontos para o frontend importar (wagmi/viem).
 // Uso: npm run export-abi   (rodar de novo sempre que fizer um novo deploy)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -20,6 +20,7 @@ export const VOTING_ADDRESS = "${address}" as const;
 export const VOTING_ABI = ${JSON.stringify(artifact.abi, null, 2)} as const;
 `;
 
-mkdirSync("exports", { recursive: true });
-writeFileSync("exports/voting.ts", content);
-console.log(`exports/voting.ts gerado (endereço ${address}, ${artifact.abi.length} itens na ABI)`);
+const outDir = "../frontend/src/contracts";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/voting.ts`, content);
+console.log(`frontend/src/contracts/voting.ts gerado (endereço ${address}, ${artifact.abi.length} itens na ABI)`);
