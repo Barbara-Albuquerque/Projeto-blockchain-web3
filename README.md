@@ -204,3 +204,8 @@ NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=   # só necessário para conectar carteira
 - Commit-reveal para ocultar votos até o fim
 - Nomes de exibição escolhidos pelo eleitor (contrato separado de registro de nomes) ou ENS
 - Data de início da votação
+
+## Licença
+
+Projeto licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
