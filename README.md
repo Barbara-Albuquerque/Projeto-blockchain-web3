@@ -81,7 +81,7 @@ frontend/
   src/components/ui.tsx         peças do sistema de design (botões, avisos, carimbos)
   src/contracts/voting.ts       endereço, ABI e bloco do deploy (gerado, não editar)
   src/lib/                      leitura de enquetes e eventos, tradução de erros, config do wagmi
-```
+LICENSE                         licença MIT
 
 ## Tarefas
 
