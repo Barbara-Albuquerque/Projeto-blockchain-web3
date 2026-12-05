@@ -75,7 +75,15 @@ const EloAvatar: AvatarComponent = ({ address, size }) => <AddressAvatar address
 // Envolve o app inteiro para que qualquer página consiga
 // saber qual carteira está conectada e conversar com a blockchain.
 export default function Providers({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient());
+  // staleTime: reaproveita uma leitura recente em vez de repetir a consulta na hora.
+  // refetchOnWindowFocus desligado: voltar para a aba não dispara várias consultas
+  // de uma vez (isso ajuda a evitar o erro 429 dos RPCs públicos).
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: false } },
+      }),
+  );
 
   return (
     <WagmiProvider config={config}>
