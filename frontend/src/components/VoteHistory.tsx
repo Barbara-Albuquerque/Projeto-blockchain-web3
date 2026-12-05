@@ -20,7 +20,7 @@ export default function VoteHistory({
   totalVotes: bigint;
 }) {
   const { address } = useAccount();
-  const { data: votes, isLoading, error } = useVoteRecords({ pollId }, { refetchInterval: 15_000 });
+  const { data: votes, isLoading, error } = useVoteRecords({ pollId }, { refetchInterval: 30_000 });
 
   const heading = "Votos na corrente";
 
