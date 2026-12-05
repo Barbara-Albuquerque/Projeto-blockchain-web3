@@ -1,7 +1,21 @@
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
 import { injectedWallet, metaMaskWallet } from "@rainbow-me/rainbowkit/wallets";
-import { createConfig, http } from "wagmi";
+import { createConfig, fallback, http } from "wagmi";
 import { sepolia } from "wagmi/chains";
+
+// Lista de RPCs para ler a Sepolia, em ordem de preferência.
+// 1) O RPC próprio (NEXT_PUBLIC_SEPOLIA_RPC_URL), se existir.
+// 2) RPCs públicos de reserva. Se um responder com erro (como 429, "muitas
+//    requisições"), o app tenta o próximo em vez de falhar.
+// "batch: true" junta várias consultas feitas ao mesmo tempo em um único pedido,
+// o que reduz bastante o número de requisições e o risco de bloqueio.
+const customRpc = process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL;
+const rpcUrls = [
+  ...(customRpc ? [customRpc] : []),
+  "https://ethereum-sepolia-rpc.publicnode.com",
+  "https://sepolia.drpc.org",
+  "https://11155111.rpc.thirdweb.com",
+];
 
 // Carteiras que aparecem na janela "Conectar carteira".
 // O MetaMask é a principal; "Navegador" cobre outras extensões instaladas.
@@ -25,8 +39,10 @@ export const config = createConfig({
   connectors,
   chains: [sepolia],
   transports: {
-    // Sem URL definida, usa um RPC público da Sepolia.
-    [sepolia.id]: http(process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL),
+    [sepolia.id]: fallback(
+      rpcUrls.map((url) => http(url, { batch: true, retryCount: 2, retryDelay: 800 })),
+      { retryCount: 1 },
+    ),
   },
   ssr: true,
 });
