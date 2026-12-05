@@ -111,7 +111,7 @@ LICENSE                         licença MIT
 | 15 | Tela de resultados com barras de progresso | Feito |
 | 16 | Tratar erros (rede errada, carteira desconectada, transação rejeitada) | Feito |
 | 17 | Ajustar layout e responsividade | Feito |
-| 18 | Publicar o frontend na Vercel | A fazer |
+| 18 | Publicar o frontend na Vercel | Feito |
 
 ### Extras (sem alterar o contrato)
 
@@ -127,10 +127,7 @@ LICENSE                         licença MIT
 
 | # | Tarefa | Status |
 |---|--------|--------|
-| 19 | Atualizar o README (endereço do contrato, link do Etherscan, instruções finais) | Em andamento |
-| 20 | Preparar slides (problema, arquitetura, comparação com a urna tradicional, limitações) | A fazer |
-| 21 | Montar o roteiro da demo ao vivo (criar enquete, votar de dois dispositivos, mostrar transação no Etherscan) | A fazer |
-| 22 | Ensaiar a apresentação e gravar vídeo de backup da demo | A fazer |
+| 19 | Atualizar o README (endereço do contrato, link do Etherscan, instruções finais) | Feito |
 
 ## Como rodar
 
