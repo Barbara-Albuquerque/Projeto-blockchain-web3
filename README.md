@@ -68,7 +68,7 @@ Erros personalizados: `EmptyTitle`, `InvalidOptionsCount`, `EmptyOption`, `Inval
 
 ### Estrutura de pastas
 
-````
+```
 contracts-app/
   contracts/Voting.sol          contrato
   test/Voting.ts                14 testes automatizados
@@ -82,6 +82,7 @@ frontend/
   src/contracts/voting.ts       endereço, ABI e bloco do deploy (gerado, não editar)
   src/lib/                      leitura de enquetes e eventos, tradução de erros, config do wagmi
 LICENSE                         licença MIT
+```
 
 ## Tarefas
 
@@ -145,7 +146,7 @@ O endereço e a ABI do contrato já estão no repositório, então basta:
 cd frontend
 npm install
 npm run dev
-````
+```
 
 Abra http://localhost:3000 e conecte o MetaMask na rede Sepolia.
 
