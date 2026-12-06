@@ -34,13 +34,13 @@ Aplicação web3 para criação e realização de votações na blockchain Ether
 
 ## Telas
 
-| Rota | Tela |
-|------|------|
-| `/` | Início: apresentação, extrato do contrato, lista de enquetes e "Como funciona" |
-| `/criar` | Criar enquete |
-| `/enquete/[id]` | Cédula de votação, comprovante, resultado e votos na corrente |
-| `/conferir` | Conferir comprovante (aceita `?codigo=0x...` na URL) |
-| `/minha-carteira` | Votos e enquetes da carteira conectada |
+| Rota              | Tela                                                                           |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `/`               | Início: apresentação, extrato do contrato, lista de enquetes e "Como funciona" |
+| `/criar`          | Criar enquete                                                                  |
+| `/enquete/[id]`   | Cédula de votação, comprovante, resultado e votos na corrente                  |
+| `/conferir`       | Conferir comprovante (aceita `?codigo=0x...` na URL)                           |
+| `/minha-carteira` | Votos e enquetes da carteira conectada                                         |
 
 ## Arquitetura
 
@@ -56,19 +56,19 @@ Frontend (Next.js) ──► Carteira (MetaMask) ──► Contrato Voting.sol (
 
 ### Contrato `Voting.sol`
 
-| Função | O que faz |
-|--------|-----------|
-| `createPoll(title, options, durationSeconds)` | Cria uma enquete (título não vazio, 2 a 10 opções, duração > 0) |
-| `vote(pollId, optionIndex)` | Registra um voto (enquete existente, dentro do prazo, opção válida, carteira que ainda não votou) |
-| `getResults(pollId)` | Opções e contagem de votos de cada uma |
-| `getPoll(pollId)` | Título, opções, prazo, criador, total de votos e se está aberta |
-| `isOpen(pollId)` / `hasVoted(pollId, eleitor)` / `pollCount()` | Consultas auxiliares |
+| Função                                                         | O que faz                                                                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `createPoll(title, options, durationSeconds)`                  | Cria uma enquete (título não vazio, 2 a 10 opções, duração > 0)                                   |
+| `vote(pollId, optionIndex)`                                    | Registra um voto (enquete existente, dentro do prazo, opção válida, carteira que ainda não votou) |
+| `getResults(pollId)`                                           | Opções e contagem de votos de cada uma                                                            |
+| `getPoll(pollId)`                                              | Título, opções, prazo, criador, total de votos e se está aberta                                   |
+| `isOpen(pollId)` / `hasVoted(pollId, eleitor)` / `pollCount()` | Consultas auxiliares                                                                              |
 
 Erros personalizados: `EmptyTitle`, `InvalidOptionsCount`, `EmptyOption`, `InvalidDuration`, `PollNotFound`, `PollClosed`, `InvalidOption`, `AlreadyVoted`.
 
 ### Estrutura de pastas
 
-```
+````
 contracts-app/
   contracts/Voting.sol          contrato
   test/Voting.ts                14 testes automatizados
@@ -145,7 +145,7 @@ O endereço e a ABI do contrato já estão no repositório, então basta:
 cd frontend
 npm install
 npm run dev
-```
+````
 
 Abra http://localhost:3000 e conecte o MetaMask na rede Sepolia.
 
@@ -205,4 +205,3 @@ NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=   # só necessário para conectar carteira
 ## Licença
 
 Projeto licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
-
